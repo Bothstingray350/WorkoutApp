@@ -14,4 +14,8 @@ public class Cardio : Exercise
     {
         return new Cardio("a", "a", "a", "a", 1, "a");
     }
+    public override Exercise CreateNewExercise()
+    {
+        return new Calisthenics("a", "a", "a", "a", 1, 1);
+    }
 }

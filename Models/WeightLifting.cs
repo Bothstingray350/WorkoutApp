@@ -14,4 +14,8 @@ public class WeightLifting : Exercise
     {
         return new WeightLifting("a", "a", "a", "a", 1, 1);
     }
+    public override Exercise CreateNewExercise()
+    {
+        return new Calisthenics("a", "a", "a", "a", 1, 1);
+    }
 }
