@@ -32,6 +32,7 @@ public class WeekSchedule
         } 
         catch (DivideByZeroException)// Don't know what exceptions will be raised, this will need to be replaced
         {
+            Console.WriteLine($"Failed to add workout day {workoutDay} on day {day}"); // want to print user information as well if possible
             return false;
         }
     }
@@ -45,6 +46,7 @@ public class WeekSchedule
         } 
         catch (DivideByZeroException)// Don't know what exceptions will be raised, this will need to be replaced
         {
+            Console.WriteLine($"Failed to add workout day on {day}"); // want to print user information as well if possible
             return false;
         }
     }

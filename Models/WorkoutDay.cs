@@ -2,7 +2,16 @@ namespace WorkoutApp.Models;
 
 public class WorkoutDay
 {
-    private List<Exercise> Exercises { get; set; } = [];
+    private List<Exercise> Exercises { get; set; }
+
+    public WorkoutDay()
+    {
+        Exercises = [];
+    }
+    public WorkoutDay(List<Exercise> exercises)
+    {
+        Exercises = exercises;
+    }
     
     public bool AddExercise(Exercise exercise)
     {
