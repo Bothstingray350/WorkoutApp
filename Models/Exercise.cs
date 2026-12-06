@@ -2,10 +2,10 @@ namespace WorkoutApp.Models;
 
 public abstract class Exercise
 {
-    private string Name { get; set; } = string.Empty;
-    private string Description { get; set;} = string.Empty;
-    private string? Steps { get; set;}
-    private string? Notes { get; set;}
+    public string Name { get; set; } = string.Empty;
+    public string Description { get; set;} = string.Empty;
+    public string? Steps { get; set;}
+    public string? Notes { get; set;}
 
     public Exercise(string name, string description, string steps, string notes)
     {

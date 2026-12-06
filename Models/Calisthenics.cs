@@ -2,8 +2,8 @@ namespace WorkoutApp.Models;
 
 public class Calisthenics : Exercise
 {
-    private decimal Weight;
-    private int Repetitions;
+    public decimal Weight {get; set;}
+    public int Repetitions {get; set;}
 
     public Calisthenics(string name, string description, string steps, string notes, decimal weight, int repetitions) : base(name, description, steps, notes)
     {

@@ -2,7 +2,7 @@ namespace WorkoutApp.Models;
 
 public class WeekSchedule
 {
-    private Dictionary<DayOfWeek, WorkoutDay> WorkoutDays;
+    public Dictionary<DayOfWeek, WorkoutDay> WorkoutDays {get;}
 
     public WeekSchedule()
     {
@@ -23,31 +23,13 @@ public class WeekSchedule
         WorkoutDays = workoutDays;
     }
 
-    public bool AddWorkoutDay(DayOfWeek day, WorkoutDay workoutDay)
+    public void SetWorkoutDay(DayOfWeek day, WorkoutDay workoutDay)
     {
-        try
-        {
-            WorkoutDays[day] = workoutDay;
-            return true;
-        } 
-        catch (DivideByZeroException)// Don't know what exceptions will be raised, this will need to be replaced
-        {
-            Console.WriteLine($"Failed to add workout day {workoutDay} on day {day}"); // want to print user information as well if possible
-            return false;
-        }
+        WorkoutDays[day] = workoutDay;
     }
 
-    public bool RemoveWorkoutDay(DayOfWeek day)
+    public void ClearWorkoutDay(DayOfWeek day)
     {
-        try
-        {
-            WorkoutDays[day] = new WorkoutDay();
-            return true;
-        } 
-        catch (DivideByZeroException)// Don't know what exceptions will be raised, this will need to be replaced
-        {
-            Console.WriteLine($"Failed to add workout day on {day}"); // want to print user information as well if possible
-            return false;
-        }
+        WorkoutDays[day] = new WorkoutDay();
     }
 }

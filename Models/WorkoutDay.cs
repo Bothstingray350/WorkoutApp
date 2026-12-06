@@ -2,7 +2,7 @@ namespace WorkoutApp.Models;
 
 public class WorkoutDay
 {
-    private List<Exercise> Exercises { get; set; }
+    public List<Exercise> Exercises {get;}
 
     public WorkoutDay()
     {
@@ -30,5 +30,9 @@ public class WorkoutDay
             Console.WriteLine($"Error removing exercise at index {index}");
             return false;
         }
+    }
+    public int GetExercisesCount()
+    {
+        return Exercises.Count;
     }
 }

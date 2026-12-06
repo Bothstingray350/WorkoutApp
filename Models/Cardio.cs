@@ -2,8 +2,8 @@ namespace WorkoutApp.Models;
 
 public class Cardio : Exercise
 {
-    private int Time;
-    private string Intensity = string.Empty;
+    public int Time {get; set;}
+    public string Intensity {get; set;} = string.Empty;
 
     public Cardio(string name, string description, string steps, string notes, int time, string intensity) : base(name, description, steps, notes)
     {

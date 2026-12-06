@@ -2,7 +2,8 @@ namespace WorkoutApp.Models;
 
 public class WorkoutDayLog
 {
-    private List<Exercise> Exercises { get; set; }
+    public List<Exercise> Exercises { get; set; }
+    private DateTime DayModified { get; set; }
 
     public WorkoutDayLog()
     {

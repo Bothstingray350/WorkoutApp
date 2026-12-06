@@ -28,6 +28,6 @@ Then run:
 dotnet run
 ```
 
-Ctrl + click the line that says something like: 
+Ctrl + click the line in the terminal that says something like: 
 
-Now listening on: http://localhost:5256
+Now listening on: http://localhost:5256 (Port may be different)
