@@ -22,4 +22,8 @@ public class WeightLifting : Exercise
     {
         return new WeightLifting("a", "a", "a", "a", 1, 1, "a");
     }
+    public override string GetExerciseInformation()
+    {
+        return $"Weight|{Weight}|Repetitions|{Repetitions}";
+    }
 }

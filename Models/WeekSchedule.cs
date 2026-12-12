@@ -32,4 +32,8 @@ public class WeekSchedule
     {
         WorkoutDays[day] = new WorkoutDay();
     }
+    public WorkoutDay GetWorkoutDay(DayOfWeek day)
+    {
+        return WorkoutDays[day];
+    }
 }

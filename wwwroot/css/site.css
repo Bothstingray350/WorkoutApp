@@ -29,3 +29,311 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+/* Custom css */
+
+
+/* Index Sidways Scrollbar */
+:root {
+    /* Desktop */
+    --card-width-percent: 65vw;
+    --card-max-width: 650px;
+    --card-min-width: 280px;
+
+    --card-height: 600px;
+    --card-gap: 100px;
+    --card-padding: 35px;
+
+    --card-title-size: 2rem;
+
+    --week-max-width: 1920px;
+    --week-margin: 40px;
+}
+
+/* =========================================
+   MAIN CONTAINER
+   ========================================= */
+
+.week-container {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: var(--week-max-width);
+
+    margin: var(--week-margin) auto;
+    gap: 15px;
+}
+
+/* =========================================
+   HORIZONTAL SCROLL AREA
+   ========================================= */
+
+.week-scroll {
+    display: flex;
+    align-items: center;
+
+    gap: var(--card-gap);
+
+    overflow-x: auto;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+
+    flex: 1;
+    min-width: 0;
+
+    /* Dynamic card width */
+    --card-width: clamp(
+        var(--card-min-width),
+        var(--card-width-percent),
+        var(--card-max-width)
+    );
+
+    /* Keep first and last cards centered */
+    padding: 30px max(
+        0px,
+        calc((100% - var(--card-width)) / 2)
+    );
+}
+
+.week-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+/* =========================================
+   DAY CARDS
+   ========================================= */
+
+.day-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex: 0 0 var(--card-width);
+
+    height: var(--card-height);
+
+    background: #f1f5f9;
+    border: 2px solid transparent;
+    border-radius: 20px;
+
+    padding: var(--card-padding);
+    box-sizing: border-box;
+
+    scroll-snap-align: center;
+
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        opacity 0.25s ease;
+
+    opacity: 0.55;
+}
+
+.day-card.selected {
+    background: #dbeafe;
+    border-color: #2563eb;
+
+    transform: scale(1.02);
+    opacity: 1;
+}
+
+.day-card h3 {
+    font-size: var(--card-title-size);
+    margin-bottom: 20px;
+}
+
+.day-select {
+    margin-top: auto;
+    padding-top: 15px;
+    flex-shrink: 0;
+}
+
+.day-select-button {
+    border-radius: 4px;
+    border: none;
+    background-color: #a0b8ec;
+    cursor: pointer;
+
+}
+
+/* =========================================
+   ARROWS
+   ========================================= */
+
+.day-arrow {
+    flex-shrink: 0;
+
+    border: none;
+    border-radius: 12px;
+
+    padding: 15px;
+
+    cursor: pointer;
+    background: #e2e8f0;
+}
+
+.day-arrow:hover {
+    background: #cbd5e1;
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1024px) {
+    :root {
+        --card-width-percent: 70vw;
+        --card-max-width: 550px;
+        --card-height: 500px;
+        --card-gap: 50px;
+        --card-padding: 25px;
+        --card-title-size: 1.75rem;
+    }
+}
+
+/* =========================================
+   PHONE
+   ========================================= */
+
+@media (max-width: 600px) {
+    :root {
+        --card-width-percent: 78vw;
+        --card-max-width: 350px;
+        --card-min-width: 0px;
+
+        --card-height: 400px;
+        --card-gap: 20px;
+        --card-padding: 20px;
+
+        --card-title-size: 1.4rem;
+        --week-margin: 20px;
+    }
+
+    .week-container {
+        gap: 5px;
+    }
+
+    .day-arrow {
+        padding: 8px;
+    }
+}
+
+/* Logging table */
+
+.logging-container {
+    width: 100%;
+    min-height: 75vh;
+    padding: 24px 0;
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+main:has(.logging-container) {
+    width: 100%;
+}
+
+.container:has(.logging-container) {
+    max-width: 96%;
+    width: 96%;
+}
+
+.logging-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: #f5f8fc;
+    border: 1px solid #d5e0ed;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(40, 65, 100, 0.08);
+    font-size: 1rem;
+}
+
+/* Table header */
+.logging-table th {
+    background-color: #a0bddc;
+    color: #243e59;
+    padding: 22px 18px;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Table cells */
+.logging-table td {
+    padding: 24px 18px;
+    border-bottom: 1px solid #dce5ef;
+    color: #344b63;
+    vertical-align: middle;
+}
+
+/* Alternating row colors */
+.logging-table tr:nth-child(even) td {
+    background-color: #eaf1f8;
+}
+
+/* Exercise name */
+.logging-table td:first-child {
+    font-weight: 600;
+    font-size: 1.1rem;
+    width: 24%;
+}
+
+/* Row hover effect */
+.logging-table tr:hover td {
+    background-color: #dce9f6;
+    transition: background-color 0.15s ease;
+}
+
+/* Remove bottom border from last row */
+.logging-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Input fields */
+.logging-table input {
+    display: block;
+    width: 100%;
+    min-width: 70px;
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid #b5c9df;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #243e59;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.logging-table input:focus {
+    outline: none;
+    border-color: #719dc9;
+    box-shadow: 0 0 0 3px rgba(113, 157, 201, 0.2);
+}
+
+@media (max-width: 768px) {
+    .logging-container {
+        padding: 12px 0;
+    }
+
+    .logging-table {
+        min-width: 650px;
+        font-size: 0.9rem;
+    }
+
+    .logging-table th,
+    .logging-table td {
+        padding: 16px 12px;
+    }
+
+    .logging-table input {
+        font-size: 16px;
+        padding: 10px;
+    }
+}

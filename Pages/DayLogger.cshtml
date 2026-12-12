@@ -1,0 +1,37 @@
+﻿@page
+@model WorkoutApp.Pages.DayLoggerModel
+@using Microsoft.CodeAnalysis.CSharp
+@using WorkoutApp.Models
+@{
+    ViewData["Title"] = "Day Logger";
+}
+
+@{
+    string dayName = Request.Query["day"].ToString();
+    DayOfWeek day = Enum.Parse<DayOfWeek>(dayName);
+}
+<div class="logging-container">
+    <table class="logging-table">
+        <tr>
+            <th>Exercise</th>
+            <th colspan="2">Target Performance</th>
+            <th colspan="2">Actual Performance</th>
+        </tr>
+        @foreach (Exercise exercise in Model.schedule.GetWorkoutDay(day).Exercises)
+        {
+            string info = exercise.GetExerciseInformation(); <!-- bad bad bad bad, find better asap-->
+            List<string> infolist = new List<string>();
+            infolist.AddRange(info.Split("|"));
+            <tr>
+                <td>@exercise.Name</td>
+                <td>@infolist[0]: @infolist[1]</td>
+                <td>Target @infolist[2]: @infolist[3]</td>
+                <td>Actual @infolist[0]: <input type="text"/></td>
+                <td>Actual @infolist[2]: <input type="text"/></td>
+            </tr>
+        }
+    </table>
+    <div class="logging-submit-container">
+        <button class="logging-submit" id="submitLog"></button>
+    </div> <!--todo: impliment submit, save info to individual exercise, iterate over each and log it, save to dayLogger, save to weekLogger-->
+</div>

@@ -18,4 +18,8 @@ public class Calisthenics : Exercise
     {
         return new Calisthenics("a", "a", "a", "a", 1, 1);
     }
+    public override string GetExerciseInformation()
+    {
+        return $"Weight|{Weight}|Repetitions|{Repetitions}";
+    }
 }

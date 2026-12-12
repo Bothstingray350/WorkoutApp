@@ -1,17 +1,53 @@
 ﻿@page
 @using WorkoutApp.Models
-@model IndexModel
+@model WorkoutApp.Pages.IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div>
-    <h1>Todays Workout:</h1>
-    <p>Exercises planned: @Model.Today.GetExercisesCount()</p>
-    <ul>
-        @foreach(Exercise exercise in Model.Today.Exercises)
+<div class="week-container">
+
+    <button id="previousDay" type="button"
+            class="day-arrow" aria-label="Previous day">
+        &#10094;
+    </button>
+
+    <div class="week-scroll" id="weekScroll">
+
+        @foreach (DayOfWeek day in Enum.GetValues<DayOfWeek>())
         {
-        <li>@exercise.Name</li>
+            <div class="day-card"
+                 data-day="@((int)day)"
+                 tabindex="0"
+                 role="button"
+                 aria-pressed="false">
+
+                <h3>@day</h3>
+
+                <div class="day-content">
+                    <p>Name: @Model.schedule.GetWorkoutDay(day).Name</p>
+                    <p>Exercises Today: @Model.schedule.GetWorkoutDay(day).GetExercisesCount()</p>
+                    <p>Muscle Group(s): @Model.schedule.GetWorkoutDay(day).MuscleGroups</p>
+                    <ul>
+                        @foreach (Exercise exercise in Model.schedule.GetWorkoutDay(day).Exercises) {<li>@exercise.Name: @exercise.Description</li>}
+                    </ul>
+                </div>
+                <div class="day-select">
+                    <button class="day-select-button" id="@day">Log Day</button>
+                </div>
+            </div>
         }
-    </ul>
+
+    </div>
+
+    <button id="nextDay" type="button"
+            class="day-arrow" aria-label="Next day">
+        &#10095;
+    </button>
+
 </div>
+
+@section Scripts {
+    <script src="~/js/weekCarousel.js"
+            asp-append-version="true"></script>
+}

@@ -18,4 +18,8 @@ public class Cardio : Exercise
     {
         return new Calisthenics("a", "a", "a", "a", 1, 1);
     }
+    public override string GetExerciseInformation()
+    {
+        return $"Time|{Time}|Intensity|{Intensity}";
+    }
 }

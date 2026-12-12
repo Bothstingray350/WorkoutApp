@@ -17,4 +17,5 @@ public abstract class Exercise
 
     public abstract Exercise LogExercise();
     public abstract Exercise CreateNewExercise();
+    public abstract string GetExerciseInformation();
 }
